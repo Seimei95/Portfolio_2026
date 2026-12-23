@@ -4,6 +4,8 @@ I'm Jeevan, a master's student in AI at the University at Buffalo. I predict how
 
 I'm looking for a full-time internship in AI, machine learning or forward deployed engineering from late January 2027, remote in the US or on site in Buffalo.
 
+See my work and try the demos: **[v0-portfolio-jeevan.vercel.app](https://v0-portfolio-jeevan.vercel.app/)**
+
 ## My work
 
 - **Forecasting pedestrians for a robot.** Finds real people in city-walking video, places them in 3D, and predicts where they will be three seconds later. Research in the SAIR Lab, University at Buffalo.
