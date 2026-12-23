@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+/* Colours come from the street the projects are about: concrete, asphalt, sign green, crossing yellow. */
+@theme {
+  --font-sans: 'Overpass Variable', 'Overpass', 'Highway Gothic', 'Arial Narrow', sans-serif;
+  --color-concrete: #e2e4dd;
+  --color-kerb: #c3c7bd;
+  --color-ink: #17201c;
+  --color-soft: #4a554f;
+  --color-asphalt: #33393a;
+  --color-sign: #00573d;
+  --color-crossing: #ffc52e;
+  --radius-*: initial;
+}
+
+@layer base {
+  html { background: var(--color-concrete); color: var(--color-ink); scroll-padding-top: 1.5rem; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; overflow-x: clip; }
+  h1, h2, h3 { font-weight: 750; line-height: 1.1; letter-spacing: -0.012em; text-wrap: balance; }
+  a { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-crossing); }
+  button, input, textarea { font: inherit; color: inherit; }
+  canvas, img { max-width: 100%; }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 1rem 0.2rem; border: 2px solid currentColor; font-weight: 650; text-decoration: none; cursor: pointer; background: transparent; }
+  .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .btn[aria-pressed='true'], .btn-fill { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-concrete); }
+  .btn:disabled { opacity: 0.5; cursor: default; text-decoration: none; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .plain { display: inline-flex; align-items: center; min-height: 44px; }
+  .note { font-size: 0.9375rem; color: var(--color-soft); max-width: 62ch; }
+  .prose { max-width: 65ch; }
+  .prose h2 { font-size: 1.5rem; margin: 2.25rem 0 0.6rem; }
+  .prose h2:first-child { margin-top: 0; }
+  .prose p + p, .prose ul + p { margin-top: 0.9rem; }
+  .prose ul { list-style: square; padding-left: 1.2rem; }
+  .prose li + li { margin-top: 0.35rem; }
+  .figure { border-top: 3px solid var(--color-ink); padding-top: 1rem; }
+  .figure h3 { font-size: 1.1875rem; margin-bottom: 0.25rem; }
+  .bar { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; margin-top: 0.5rem; }
+  .bar > span:last-child { display: flex; align-items: center; gap: 0.5rem; }
+  .bar i { display: block; height: 22px; background: var(--color-asphalt); flex: none; }
+  .bar i.good { background: var(--color-sign); }
+  .bar b { white-space: nowrap; padding-top: 0.2em; }
+  .tbl { width: 100%; border-collapse: collapse; }
+  .tbl th, .tbl td { text-align: left; padding: 0.55rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--color-kerb); vertical-align: top; }
+  .tbl .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .pad { touch-action: none; background: var(--color-ink); cursor: crosshair; width: 100%; max-width: 280px; aspect-ratio: 1; display: block; }
+  .pixel { image-rendering: pixelated; }
+  .field { width: 100%; border: 2px solid var(--color-ink); background: #f1f2ee; padding: 0.7rem; font-size: 1rem; line-height: 1.5; }
+  input[type='range'] { accent-color: var(--color-sign); width: 100%; height: 44px; }
+}
