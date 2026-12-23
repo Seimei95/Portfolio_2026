@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import { person } from '../site';
+---
+<Page title="Contact Jeevan Ankith" description="Email, LinkedIn and GitHub for Jeevan Ankith.">
+  <div class="wrap pt-8 pb-24">
+    <h1 class="text-5xl">Contact</h1>
+    <p class="mt-3 max-w-[52ch] text-lg">Email is best, for internships, research or a question about any project here.</p>
+    <p class="mt-10 text-[clamp(1.35rem,4.6vw,3rem)] leading-tight font-bold"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <div class="btns mt-6">
+      <button type="button" class="btn btn-fill" data-copy={person.email}>Copy address</button>
+      <a class="btn" href={person.linkedin}>LinkedIn</a>
+      <a class="btn" href={person.github}>GitHub</a>
+    </div>
+  </div>
+</Page>

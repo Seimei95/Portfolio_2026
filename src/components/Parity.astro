@@ -1,0 +1,17 @@
+<div class="figure" data-parity>
+  <h3>Draw a digit from 0 to 9</h3>
+  <p class="note">The network runs in your browser and says only whether the digit is even or odd. The weights come from running the repository's code: 64 hidden units, learning rate 1.0, 96.3% on the MNIST test set.</p>
+  <div class="mt-3 grid gap-6 sm:grid-cols-[280px_minmax(0,1fr)]">
+    <canvas data-pad class="pad" width="280" height="280" role="img" aria-label="Drawing area for a digit. The test digit button below works without drawing."></canvas>
+    <div>
+      <p class="text-4xl font-bold leading-tight" data-answer aria-live="polite">Draw a digit</p>
+      <p class="mt-1 min-h-14" data-detail></p>
+      <p class="note">What the network sees, 28 by 28 pixels:</p>
+      <canvas data-seen class="pixel mt-1 h-21 w-21" width="28" height="28" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="btns mt-4">
+    <button type="button" class="btn btn-fill" data-sample>Try a test digit</button>
+    <button type="button" class="btn" data-clear>Clear</button>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import { to } from '../site';
+---
+<Page title="Page not found" description="This page does not exist.">
+  <div class="wrap pt-12 pb-32">
+    <h1 class="text-5xl">This page does not exist</h1>
+    <p class="mt-4 text-lg">The link may be old. The projects are all on one page.</p>
+    <a class="btn btn-fill mt-6" href={to('/work/')}>See all work</a>
+  </div>
+</Page>

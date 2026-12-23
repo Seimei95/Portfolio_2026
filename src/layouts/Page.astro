@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/overpass';
+import '../styles/site.css';
+import { person, to } from '../site';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const nav = [['Work', '/work/'], ['About', '/about/'], ['Resume', '/resume/'], ['Contact', '/contact/']];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const at = (p: string) => (here.startsWith(to(p)) ? (here === to(p) ? 'page' : 'true') : undefined);
+---
+<!doctype html>
+<html lang="en" data-base={to('/')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#e2e4dd" />
+    <link rel="icon" type="image/svg+xml" href={to('/favicon.svg')} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+    <header class="wrap flex flex-wrap items-center justify-between gap-x-8 py-4">
+      <a href={to('/')} class="plain text-xl font-bold no-underline hover:underline">{person.name}</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-6">
+        {nav.map(([label, path]) => (
+          <a href={to(path)} aria-current={at(path)} class:list={['plain', at(path) ? 'font-bold decoration-[3px]' : 'no-underline hover:underline']}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="on-dark bg-ink text-concrete">
+      <div class="wrap flex flex-wrap justify-between gap-x-10 gap-y-2 py-8">
+        <p class="plain">Made by Seimei, with tears of joy and one missing semicolon.</p>
+        <div class="flex flex-wrap gap-x-6">
+          <a class="plain" href={person.github}>GitHub</a>
+          <a class="plain" href={person.linkedin}>LinkedIn</a>
+          <a class="plain" href={to('/privacy/')}>Privacy and terms</a>
+        </div>
+      </div>
+    </footer>
+    <script>import '../scripts/site';</script>
+  </body>
+</html>

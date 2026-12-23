@@ -1,0 +1,13 @@
+---
+import Distance from './Distance.astro';
+import Signals from './Signals.astro';
+import Noise from './Noise.astro';
+import Bytes from './Bytes.astro';
+import Parity from './Parity.astro';
+import Summary from './Summary.astro';
+import Rewards from './Rewards.astro';
+const figures = { distance: Distance, signals: Signals, noise: Noise, bytes: Bytes, parity: Parity, summary: Summary, rewards: Rewards };
+interface Props { name: keyof typeof figures; }
+const Chosen = figures[Astro.props.name];
+---
+<Chosen />

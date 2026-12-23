@@ -1,0 +1,41 @@
+---
+import Page from '../layouts/Page.astro';
+import Hire from '../components/Hire.astro';
+import { to } from '../site';
+---
+<Page title="About Jeevan Ankith" description="Jeevan Ankith is a master's student in engineering science (AI) at the University at Buffalo and a researcher in the SAIR Lab.">
+  <div class="wrap grid gap-x-16 gap-y-12 pt-8 pb-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <div class="prose">
+      <h1 class="mb-6 text-5xl">About</h1>
+      <p class="text-xl">I study AI at the University at Buffalo and do research in Prof. Chen Wang's Spatial AI &amp; Robotics Lab, where I work on how a robot can understand the people around it.</p>
+      <p>Before Buffalo I studied computer science, with a focus on AI and machine learning, in Telangana, India. I led teams there on image forgery and phishing detection.</p>
+      <h2>How I work</h2>
+      <p>I compare every result with a simple baseline. A forecast has to beat "they stand still", and a trained traffic light has to beat a timer. If it can't, the model isn't helping.</p>
+      <p>Then I look at the output myself. In the lab that means watching rendered clips, which is how I found people on billboards being counted as pedestrians.</p>
+      <p>I also report what got worse. <a href={to('/work/safe-and-swift/')}>Our traffic signals</a> cut waiting times and raised safety events, and both numbers belong on the page.</p>
+      <h2>Outside the lab</h2>
+      <p>I won my college's debate competition three times and served as class representative. I speak English, Hindi, Telugu and some Japanese.</p>
+    </div>
+    <div>
+      <section class="figure" aria-labelledby="edu">
+        <h2 id="edu" class="text-2xl">Education</h2>
+        <p class="mt-3 font-bold">University at Buffalo, SUNY</p>
+        <p>M.S. in Engineering Science (Artificial Intelligence)</p>
+        <p class="note">Jan 2026 to Jul 2027, expected</p>
+        <p class="mt-4 font-bold">Aurora's Technological and Research Institute (JNTUH)</p>
+        <p>B.Tech. in Computer Science Engineering (AI and Machine Learning)</p>
+        <p class="note">Nov 2021 to Jul 2025</p>
+      </section>
+      <section class="figure mt-10" aria-labelledby="tools">
+        <h2 id="tools" class="text-2xl">Tools I use</h2>
+        <dl class="mt-3 grid gap-3">
+          <div><dt class="font-bold">Learning</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, NumPy</dd></div>
+          <div><dt class="font-bold">Vision</dt><dd>YOLO, Depth Anything 3, OpenCV, VGG-16</dd></div>
+          <div><dt class="font-bold">Reinforcement learning</dt><dd>Gymnasium, PettingZoo, SUMO</dd></div>
+          <div><dt class="font-bold">Software</dt><dd>Python, SQL, R, FastAPI, Django, Git, Linux, Slurm, Apptainer</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+  <Hire />
+</Page>

@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Crossing from '../components/Crossing.astro';
+import Figure from '../components/Figure.astro';
+import Hire from '../components/Hire.astro';
+import { to } from '../site';
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const lead = all.filter((p) => ['citywalker', 'safe-and-swift', 'noise-resilience', 'parity-network'].includes(p.id));
+const rest = all.filter((p) => !lead.includes(p));
+---
+<Page title="Jeevan Ankith, AI engineer in Buffalo" description="Computer vision, reinforcement learning and machine learning projects by Jeevan Ankith, a master's student at the University at Buffalo. Several run in your browser.">
+  <section class="wrap pt-8 pb-10">
+    <h1 class="max-w-[21ch] text-[clamp(2.25rem,5.2vw,4rem)]">I predict how people move, so robots and traffic lights can plan around them.</h1>
+    <p class="mt-5 max-w-[58ch] text-xl">I'm Jeevan, a master's student in AI at the University at Buffalo. I'm looking for a full-time internship in AI, machine learning or forward deployed engineering from late January 2027.</p>
+  </section>
+  <Crossing />
+  <section class="wrap pt-20" aria-labelledby="work">
+    <h2 id="work" class="text-4xl">Selected work</h2>
+    {lead.map(({ id, data }) => (
+      <article class="grid gap-x-14 gap-y-6 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+        <div>
+          <h3 class="text-3xl"><a href={to(`/work/${id}/`)}>{data.title}</a></h3>
+          <p class="mt-3 text-lg">{data.line}</p>
+          <p class="note mt-3">{data.role}. {data.when}.</p>
+        </div>
+        {data.figure && <Figure name={data.figure} />}
+      </article>
+    ))}
+  </section>
+  <section class="wrap pt-6 pb-20" aria-labelledby="more">
+    <h2 id="more" class="text-4xl">More projects</h2>
+    <ul class="mt-6 border-t-3 border-ink">
+      {rest.map(({ id, data }) => (
+        <li class="grid gap-x-14 border-b border-kerb py-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+          <a class="text-xl font-bold" href={to(`/work/${id}/`)}>{data.title}</a>
+          <span>{data.line}</span>
+        </li>
+      ))}
+    </ul>
+    <a class="btn mt-8" href={to('/work/')}>See all work</a>
+  </section>
+  <Hire />
+</Page>

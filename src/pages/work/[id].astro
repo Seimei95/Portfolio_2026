@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Figure from '../../components/Figure.astro';
+import { to } from '../../site';
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+const { entry, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const facts = [['When', data.when], ['Role', data.role], ['Built with', data.stack]];
+---
+<Page title={`${data.title}, by Jeevan Ankith`} description={data.line}>
+  <article class="wrap pt-8 pb-16">
+    <h1 class="max-w-[20ch] text-[clamp(2.25rem,5vw,3.5rem)]">{data.title}</h1>
+    <p class="mt-4 max-w-[56ch] text-xl">{data.line}</p>
+    <dl class="mt-6 flex flex-wrap gap-x-12 gap-y-3">
+      {facts.map(([k, v]) => <div class="max-w-[22rem]"><dt class="note">{k}</dt><dd class="font-semibold">{v}</dd></div>)}
+    </dl>
+    {data.figure && <div class="mt-10 max-w-[56rem]"><Figure name={data.figure} /></div>}
+    <div class="prose mt-12"><Content /></div>
+    {data.link && <a class="btn mt-8" href={data.link.href}>{data.link.label}</a>}
+  </article>
+  <nav aria-label="Next project" class="bg-kerb">
+    <div class="wrap flex flex-wrap items-baseline justify-between gap-4 py-8">
+      <p class="text-2xl font-bold">Next: <a href={to(`/work/${next.id}/`)}>{next.data.title}</a></p>
+      <a class="plain" href={to('/work/')}>All work</a>
+    </div>
+  </nav>
+</Page>

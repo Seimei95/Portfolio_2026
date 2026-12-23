@@ -1,0 +1,22 @@
+---
+import { to } from '../site';
+const makers = [['word', 'Microsoft Word', 172, 174], ['google', 'Google Docs', 244, 246], ['python', 'Python (ReportLab)', 68, 69]] as const;
+---
+<div class="figure" data-bytes>
+  <h3>One article, three programs, drawn byte by byte</h3>
+  <div class="mt-3 flex flex-wrap items-end gap-x-10 gap-y-6">
+    {makers.map(([id, name, w, h]) => (
+      <figure class="self-end">
+        <img class="pixel block" src={to(`/bytes/${id}.png`)} width={w} height={h} alt={`Grey noise pattern made from the bytes of a PDF exported by ${name}`} />
+        <figcaption class="note mt-2">{name}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="mt-6 max-w-[60ch]">Drop a PDF here to see its bytes. It is read inside your browser and never uploaded.</p>
+  <div class="btns mt-3">
+    <label class="btn btn-fill focus-within:outline-3 focus-within:outline-offset-3">Choose a PDF<input id="pdf-file" class="sr-only" type="file" accept="application/pdf" /></label>
+    <button type="button" class="btn" data-sample>Use my resume</button>
+  </div>
+  <p class="mt-3" data-out aria-live="polite"></p>
+  <canvas hidden class="pixel mt-3 w-full max-w-88" role="img" aria-label="The bytes of the chosen PDF as grey pixels"></canvas>
+</div>

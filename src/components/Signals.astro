@@ -1,0 +1,28 @@
+<div class="figure" data-signals>
+  <h3>One simulated rush hour, two controllers, the same traffic</h3>
+  <p class="note">Main Street from Tupper to Mohawk. Each square is a car stopped at that signal, recorded every 30 seconds in our SUMO test run.</p>
+  <div class="mt-4 grid grid-cols-2 gap-4 sm:gap-8">
+    {[['timer', 'Fixed timer'], ['dqn', 'Our DQN agents']].map(([id, name]) => (
+      <div>
+        <p class="font-bold">{name}</p>
+        <p class="note"><span data-total={id}>0</span></p>
+        <svg data-map={id} class="mt-2 h-[clamp(340px,52vw,520px)] w-full bg-kerb" role="img" aria-label={`Map of cars queued under: ${name}. The total is given in text above.`}></svg>
+      </div>
+    ))}
+  </div>
+  <div class="mt-3 grid items-center gap-x-6 gap-y-1 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+    <button type="button" class="btn w-40 justify-center" data-play>Play the hour</button>
+    <input id="signal-time" type="range" min="0" max="119" step="1" value="40" aria-label="Time in the simulated hour" />
+    <span class="font-semibold tabular-nums" data-clock>8:20</span>
+  </div>
+  <table class="tbl mt-6">
+    <caption class="note pb-2 text-left">Averages over five test runs of the 8 am rush</caption>
+    <thead><tr><th></th><th class="n">Fixed timer</th><th class="n">DQN</th></tr></thead>
+    <tbody>
+      <tr><td>Wait per car</td><td class="n">85.7 s</td><td class="n font-bold">20.2 s</td></tr>
+      <tr><td>Wait per pedestrian</td><td class="n">25.7 s</td><td class="n font-bold">22.6 s</td></tr>
+      <tr><td>Train delay at signals</td><td class="n">48.9 s</td><td class="n font-bold">4.7 s</td></tr>
+      <tr><td>Safety events per hour</td><td class="n font-bold">31.4</td><td class="n">38.6</td></tr>
+    </tbody>
+  </table>
+</div>

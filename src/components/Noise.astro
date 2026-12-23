@@ -1,0 +1,24 @@
+<div class="figure" data-noise>
+  <h3>Add noise and watch the accuracy</h3>
+  <p class="note">Every value is a measured mean from the project's results file. Nothing here is simulated.</p>
+  <div class="btns mt-3" role="group" aria-label="Kind of damage">
+    <button type="button" class="btn" data-corruption="gaussian" aria-pressed="true">Sensor noise</button>
+    <button type="button" class="btn" data-corruption="dropout" aria-pressed="false">Dead channels</button>
+    <button type="button" class="btn" data-corruption="ood" aria-pressed="false">Garbage readings</button>
+  </div>
+  <div class="mt-3 grid gap-x-8 md:grid-cols-[minmax(0,1fr)_17rem]">
+    <div>
+      <svg class="h-64 w-full fill-soft text-sm" role="img" aria-label="Accuracy in percent against the share of data corrupted. The table beside the chart gives the values."></svg>
+      <label class="mt-2 block font-semibold" for="noise-level">Corrupted: <span data-level>0%</span></label>
+      <input id="noise-level" type="range" min="0" max="5" step="1" value="3" />
+    </div>
+    <div>
+      <table class="tbl"><thead><tr><th>Method</th><th class="n">Accuracy</th></tr></thead><tbody></tbody></table>
+      <div class="btns mt-3" role="group" aria-label="Classifier">
+        <button type="button" class="btn" data-classifier="svm" aria-pressed="true">SVM</button>
+        <button type="button" class="btn" data-classifier="knn" aria-pressed="false">k-NN</button>
+        <button type="button" class="btn" data-classifier="gnb" aria-pressed="false">Bayes</button>
+      </div>
+    </div>
+  </div>
+</div>

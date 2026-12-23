@@ -1,0 +1,13 @@
+---
+import { person, to } from '../site';
+---
+<section class="bg-crossing">
+  <div class="wrap py-14">
+    <h2 class="max-w-[24ch] text-4xl">Hiring an intern for spring 2027?</h2>
+    <p class="mt-3 max-w-[56ch] text-lg">I can work full time from late January, remotely in the US or on site in Buffalo, and can stay on through summer.</p>
+    <div class="btns mt-6">
+      <a class="btn btn-fill" href={`mailto:${person.email}`}>Email me</a>
+      <a class="btn" href={to('/resume/')}>Read my resume</a>
+    </div>
+  </div>
+</section>

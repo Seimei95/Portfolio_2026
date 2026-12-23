@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import { person } from '../site';
+---
+<Page title="Privacy and terms" description="What this site does with your data, and how its content may be used.">
+  <div class="wrap prose pt-8 pb-24" style="max-width:none">
+    <h1 class="mb-6 text-5xl">Privacy and terms</h1>
+    <div class="max-w-[65ch]">
+      <h2>Privacy</h2>
+      <p>This site sets no cookies and runs no analytics. Digits you draw, text you paste and PDFs you open are processed in your browser and are never sent anywhere. The company that hosts the site may keep ordinary server logs, such as IP addresses.</p>
+      <h2>Terms</h2>
+      <p>The demos are there to show how a method works. Please don't rely on them for real decisions. You may quote or link to anything here. Code on GitHub is covered by the license in each repository.</p>
+      <p>Questions: <a href={`mailto:${person.email}`}>{person.email}</a></p>
+    </div>
+  </div>
+</Page>

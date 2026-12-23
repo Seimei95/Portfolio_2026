@@ -1,0 +1,22 @@
+---
+// The hero: a working version of the constant-velocity forecast used in the CityWalker project.
+---
+<section aria-labelledby="crossing-title">
+  <h2 id="crossing-title" class="sr-only">Try the forecast</h2>
+  <canvas data-crossing tabindex="0" role="application" class="on-dark block h-[clamp(320px,46vh,480px)] w-full cursor-crosshair touch-pan-y bg-asphalt"
+    aria-label="A street seen from above with one person walking. Use the arrow keys to walk; the yellow line shows where they are forecast to be over the next three seconds.">
+  </canvas>
+  <div class="wrap grid gap-x-12 gap-y-4 pt-4 md:grid-cols-[minmax(0,1fr)_auto]">
+    <p class="max-w-[60ch]">
+      <strong>Walk your cursor across the street</strong>, or tap, or use the arrow keys. The yellow line is a constant-velocity forecast of the next three seconds, the same simple method I measured on real pedestrians. Turn suddenly to beat it.
+    </p>
+    <div class="btns self-start">
+      <button type="button" class="btn" data-crossing-pause>Pause</button>
+      <button type="button" class="btn" data-crossing-reset>Reset score</button>
+    </div>
+    <dl class="flex flex-wrap gap-x-10 gap-y-2 md:col-span-2">
+      <div><dt class="note">Forecast is off by</dt><dd class="text-2xl font-bold tabular-nums" data-score-cv>measuring</dd></div>
+      <div><dt class="note">Guessing you stand still is off by</dt><dd class="text-2xl font-bold tabular-nums" data-score-still>measuring</dd></div>
+    </dl>
+  </div>
+</section>

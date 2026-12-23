@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { to } from '../../site';
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const areas = ['Vision', 'Reinforcement learning', 'Machine learning', 'Software'];
+const small = [
+  ['Qubit', 'Predicts how well a quantum circuit survives noisy hardware, comparing Ridge, random forest and XGBoost. Built with Qiskit. In progress, with no results published yet.', 'https://github.com/Seimei95/Qubit'],
+  ['Spotify music analysis', 'Team of 3. I set up Hadoop in Docker, and we cleaned and explored a dataset of 114,000 tracks.', 'https://github.com/Seimei95/Spotify_Music_Analysis'],
+  ['Daily Planner', 'An iPad app in SwiftUI that turns handwritten tasks into reminders. Early version.', 'https://github.com/Seimei95/Daily-Planner'],
+  ['Book text statistics', 'A Flask service that fetches a Project Gutenberg book, cleans it and reports on the text. Built on course starter code.', 'https://github.com/Seimei95/scaffolding3_startup'],
+  ['To-do list', 'A small Flask and SQLite app, one of my first full-stack projects.', 'https://github.com/Seimei95/Jena'],
+];
+---
+<Page title="Work by Jeevan Ankith" description="All projects by Jeevan Ankith in computer vision, reinforcement learning, machine learning and software.">
+  <div class="wrap pt-8 pb-20">
+    <h1 class="text-5xl">Work</h1>
+    <div class="btns mt-6" data-filters role="group" aria-label="Filter projects">
+      <button type="button" class="btn" value="" aria-pressed="true">All</button>
+      {areas.map((a) => <button type="button" class="btn" value={a} aria-pressed="false">{a}</button>)}
+    </div>
+    <p class="note mt-3" data-shown aria-live="polite">{all.length} projects</p>
+    <ul class="mt-4 border-t-3 border-ink">
+      {all.map(({ id, data }) => (
+        <li data-areas={data.areas.join('|')} class="border-b border-kerb py-6">
+          <div class="grid gap-x-12 gap-y-2 md:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+            <div>
+              <h2 class="text-2xl"><a href={to(`/work/${id}/`)}>{data.title}</a></h2>
+              <p class="mt-1 max-w-[60ch]">{data.line}</p>
+            </div>
+            <p class="note">{data.when}<br />{data.role}{data.demo && <><br /><strong class="text-ink">Runs in your browser</strong></>}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <h2 class="mt-16 text-3xl">Smaller builds</h2>
+    <ul class="mt-4 border-t-3 border-ink">
+      {small.map(([name, line, href]) => (
+        <li class="grid gap-x-12 border-b border-kerb py-4 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <a class="font-bold" href={href}>{name}</a><span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Page>
